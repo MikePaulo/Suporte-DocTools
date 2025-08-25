@@ -1,0 +1,519 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>DocTools 2.3</title>
+  <link rel="stylesheet" href="estilo.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/8386/8386395.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@squoosh/lib@0.4.0/dist/squoosh.min.js"></script>
+  <!-- Adicionando a biblioteca SheetJS para manipulação de XLSX -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Adicionando a biblioteca JSZip para criar arquivos ZIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Adicionando FileSaver.js para salvar o arquivo ZIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <!-- Adicionando jsPDF para gerar PDFs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Substitua as importações existentes por estas -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@7.1.0/build/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.0/mammoth.browser.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr"></script>
+
+
+
+</head>
+<body data-theme="light">
+
+  <!-- Janela de seleção -->
+  <div id="seletorJanela" class="janela" style="display: flex; justify-content: center; align-items: center;">
+    <h2>Linhas Suporte</h2>
+    <div class="botoes-linhas">
+      <button onclick="mostrarJanela('alpha')">Alpha</button>
+      <button onclick="mostrarJanela('fiscal')">Fiscal</button>
+      <button onclick="mostrarJanela('folha')">Folha</button>
+      <button onclick="mostrarJanela('iaas')">IaaS</button>
+    </div>
+  </div>
+
+  <!-- Janela Alpha -->
+  <div id="janelaAlpha" class="janela" style="display:none">
+    <div class="voltar" onclick="voltarParaSelecao()" title="Voltar para a seleção">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+    <!-- Botão flutuante com link -->
+<button class="floating-btn float-effect" title="Central do Keever" onclick="abrirChatbot()">
+    <b>
+        <a href="https://keevosoftware.notion.site/centraldokeever">
+            <img src="mentoria.png" alt="Ícone de Mentoria" class="icone-personalizado">
+        </a>
+    </b>
+</button>
+    <h2>Descrição de Chamados Alpha</h2>
+    <div class="form-group">
+      <label for="inboxDestinoAlpha">Inbox Destino:</label>
+
+  <!-- Flex container para alinhar os itens -->
+  <div class="inbox-linha">
+
+      <select id="inboxDestinoAlpha" onchange="renderCampos('Alpha')">
+        <option value="">Selecione</option>
+        <option value="Finalizado">Finalizado</option>
+        <option value="IaaS_N1_IaaS_N2">IaaS N1 / IaaS N2</option>
+        <option value="Analista de Suporte">Analista de Suporte</option>
+        <option value="Produtos">Produtos</option>
+        <option value="Analista_de_Sistema_KeePass">Analista de Sistema KeePass</option>
+        <option value="CX">CX</option>
+        <option value="Implantação/Onboarding">Implantação/Onboarding</option>
+        <option value="Comercial">Comercial</option>
+      </select>
+<!-- Botões ao lado -->
+    <button type="button" class="menu-botao" onclick="mostrarJanela('mensagensautomáticas')">
+      <i class="fas fa-comment-dots"></i> Mensagens
+    </button>
+    <button type="button" class="menu-botao" onclick="mostrarJanela('termos')">
+      <i class="fas fa-file-contract"></i> Termos
+    </button>
+  </div>
+</div>
+
+    <div id="camposChamadoAlpha"></div>
+
+    <!-- Advertência para Produtos -->
+    <div id="advertencia1ProdutosAlpha" class="advertencia1">
+      <i class="fas fa-exclamation-circle"></i> <b><a href="https://mantis.mastermaq.com.br/my_view_page.php">Mantis >> Associe o código do cliente à demanda!</a></b>
+    </div>
+
+    <!-- Advertência para Analista de Sistema KeePass -->
+    <div id="advertencia2Analista_de_Sistema_KeePassAlpha" class="advertencia2">
+      <i class="fas fa-exclamation-circle"></i> Favor anexar o termo assinado no chamado.
+    </div>
+
+    <div class="acoes" style="display:none;">
+      <button class="btn-copiar" onclick="copiarCampos('Alpha')"><i class="fa-solid fa-copy"></i> Copiar</button>
+      <button class="btn-limpar" onclick="limparCampos('Alpha')"><i class="fa-solid fa-eraser"></i> Limpar/Restaurar</button>
+      <button class="btn-Arquivos" onclick="abrirModalAnexos('Alpha')"><i class="fa-solid fa-paperclip"></i> Arquivos</button>
+      <button class="btn-corrigir" id="btnCorrigirAlpha" onclick="verificarErrosComFeedback('Alpha')">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Corrigir 
+      </button>
+    </div>
+    <div class="toast">Copiado para a área de transferência!</div>
+  </div>
+
+  <!-- Janela Fiscal -->
+  <div id="janelaFiscal" class="janela" style="display:none">
+    <div class="voltar" onclick="voltarParaSelecao()" title="Voltar para a seleção">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+
+    <!-- Botão flutuante com link -->
+<button class="floating-btn float-effect" title="Central do Keever" onclick="abrirChatbot()">
+    <b>
+        <a href="https://keevosoftware.notion.site/centraldokeever">
+            <img src="mentoria.png" alt="Ícone de Mentoria" class="icone-personalizado">
+        </a>
+    </b>
+</button>
+
+
+    <h2>Descrição de Chamados Fiscal</h2>
+
+    <div class="form-group">
+      <label for="inboxDestinoFiscal">Inbox Destino:</label>
+     
+      <!-- Flex container para alinhar os itens -->
+  <div class="inbox-linha">
+      <select id="inboxDestinoFiscal" onchange="renderCampos('Fiscal')">
+        <option value="">Selecione</option>
+        <option value="Finalizado">Finalizado</option>
+        <option value="IaaS_N1_IaaS_N2">IaaS N1 / IaaS N2</option>
+        <option value="Analista de Suporte">Analista de Suporte</option>
+        <option value="Produtos">Produtos</option>
+        <option value="Analista_de_Sistema_KeePass">Analista de Sistema KeePass</option>
+        <option value="CX">CX</option>
+        <option value="Implantação/Onboarding">Implantação/Onboarding</option>
+        <option value="Comercial">Comercial</option>
+      </select>
+      
+<!-- Botões ao lado -->
+    <button type="button" class="menu-botao" onclick="mostrarJanela('mensagensautomáticas')">
+      <i class="fas fa-comment-dots"></i> Mensagens
+    </button>
+    <button type="button" class="menu-botao" onclick="mostrarJanela('termos')">
+      <i class="fas fa-file-contract"></i> Termos
+    </button>
+  </div>
+</div>
+
+    <div id="camposChamadoFiscal"></div>
+
+    <!-- Advertência para Produtos -->
+    <div id="advertencia1ProdutosFiscal" class="advertencia1">
+      <i class="fas fa-exclamation-circle"></i> <b><a href="https://mantis.mastermaq.com.br/my_view_page.php">Mantis >> Associe o código do cliente à demanda!</a></b>
+    </div>
+
+
+    <!-- Advertência para Analista de Sistema KeePass -->
+    <div id="advertencia2Analista_de_Sistema_KeePassFiscal" class="advertencia2">
+      <i class="fas fa-exclamation-circle"></i> Gentileza anexar o termo no chamado.
+    </div>
+
+    <div class="acoes" style="display:none;">
+      <button class="btn-copiar" onclick="copiarCampos('Fiscal')"><i class="fa-solid fa-copy"></i> Copiar</button>
+      <button class="btn-limpar" onclick="limparCampos('Fiscal')"><i class="fa-solid fa-eraser"></i> Limpar/Restaurar</button>
+      <button class="btn-Arquivos" onclick="abrirModalAnexos('Fiscal')"><i class="fa-solid fa-paperclip"></i> Arquivos</button>
+      <button class="btn-corrigir" id="btnCorrigirFiscal" onclick="verificarErrosComFeedback('Fiscal')">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Corrigir 
+      </button>
+    </div>
+    <div class="toast">Copiado para a área de transferência!</div>
+  </div>
+
+  <!-- Janela Folha -->
+  <div id="janelaFolha" class="janela" style="display:none">
+    <div class="voltar" onclick="voltarParaSelecao()" title="Voltar para a seleção">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+       
+<!-- Botão flutuante com link -->
+<button class="floating-btn float-effect" title="Central do Keever" onclick="abrirChatbot()">
+    <b>
+        <a href="https://keevosoftware.notion.site/centraldokeever">
+            <img src="mentoria.png" alt="Ícone de Mentoria" class="icone-personalizado">
+        </a>
+    </b>
+</button>
+
+    <h2>Descrição de Chamados Folha</h2>
+
+<div class="form-group">
+  <label for="inboxDestinoFolha">Inbox Destino:</label>
+
+  <!-- Flex container para alinhar os itens -->
+  <div class="inbox-linha">
+    <select id="inboxDestinoFolha" onchange="renderCampos('Folha')">
+      <option value="">Selecione</option>
+      <option value="Finalizado">Finalizado</option>
+      <option value="IaaS_N1_IaaS_N2">IaaS N1 / IaaS N2</option>
+      <option value="Analista de Suporte">Analista de Suporte</option>
+      <option value="Produtos">Produtos</option>
+      <option value="Analista_de_Sistema_KeePass">Analista de Sistema KeePass</option>
+      <option value="CX">CX</option>
+      <option value="Implantação/Onboarding">Implantação/Onboarding</option>
+      <option value="Comercial">Comercial</option>
+    </select>
+
+    <!-- Botões ao lado -->
+    <button type="button" class="menu-botao" onclick="mostrarJanela('mensagensautomáticas')">
+      <i class="fas fa-comment-dots"></i> Mensagens
+    </button>
+    <button type="button" class="menu-botao" onclick="mostrarJanela('termos')">
+      <i class="fas fa-file-contract"></i> Termos
+    </button>
+  </div>
+</div>
+
+    <div id="camposChamadoFolha"></div>
+
+    <!-- Advertência para Produtos -->
+    <div id="advertencia1ProdutosFolha" class="advertencia1">
+      <i class="fas fa-exclamation-circle"></i> <b><a href="https://mantis.mastermaq.com.br/my_view_page.php">Mantis >> Associe o código do cliente à demanda!</a></b>
+    </div>
+
+
+    <!-- Advertência para Analista de Sistema KeePass -->
+    <div id="advertencia2Analista_de_Sistema_KeePassFolha" class="advertencia2">
+      <i class="fas fa-exclamation-circle"></i> Gentileza anexar o termo no chamado.
+    </div>
+
+    <div class="acoes" style="display:none;">
+      <button class="btn-copiar" onclick="copiarCampos('Folha')"><i class="fa-solid fa-copy"></i> Copiar</button>
+      <button class="btn-limpar" onclick="limparCampos('Folha')"><i class="fa-solid fa-eraser"></i> Limpar/Restaurar</button>
+      <button class="btn-Arquivos" onclick="abrirModalAnexos('Folha')"><i class="fa-solid fa-paperclip"></i> Arquivos</button>
+      <button class="btn-corrigir" id="btnCorrigirFolha" onclick="verificarErrosComFeedback('Folha')">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Corrigir
+      </button>
+    </div>
+    <div class="toast">Copiado para a área de transferência!</div>
+  </div>
+
+  <!-- Janela IaaS -->
+  <div id="janelaIaaS" class="janela" style="display:none">
+    <div class="voltar" onclick="voltarParaSelecao()" title="Voltar para a seleção">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+
+<!-- Botão flutuante com link -->
+<button class="floating-btn float-effect" title="Central do Keever" onclick="abrirChatbot()">
+    <b>
+        <a href="https://keevosoftware.notion.site/centraldokeever">
+            <img src="mentoria.png" alt="Ícone de Mentoria" class="icone-personalizado">
+        </a>
+    </b>
+</button>
+
+    
+    <h2>Descrição de Chamados IaaS</h2>
+    <div class="form-group">
+      <label for="inboxDestinoIaaS">Inbox Destino:</label>
+
+  <!-- Flex container para alinhar os itens -->
+  <div class="inbox-linha">
+
+      <select id="inboxDestinoIaaS" onchange="renderCampos('IaaS')">
+        <option value="">Selecione</option>
+        <option value="Finalizado">Finalizado</option>
+        <option value="IaaS N2">IaaS N2</option>
+        <option value="Analista de Suporte">Analista de Suporte</option>
+        <option value="Produtos">Produtos</option>
+        <option value="Analista_de_Sistema_KeePass">Analista de Sistema KeePass</option>
+        <option value="CX">CX</option>
+        <option value="Implantação/Onboarding">Implantação/Onboarding</option>
+        <option value="Comercial">Comercial</option>
+      </select>
+
+  <!-- Botões ao lado -->
+    <button type="button" class="menu-botao" onclick="mostrarJanela('mensagensautomáticas')">
+      <i class="fas fa-comment-dots"></i> Mensagens
+    </button>
+    <button type="button" class="menu-botao" onclick="mostrarJanela('termos')">
+      <i class="fas fa-file-contract"></i> Termos
+    </button>
+  </div>
+</div>
+              
+    <div id="camposChamadoIaaS"></div>
+
+    <!-- Advertência para Produtos -->
+    <div id="advertencia1ProdutosIaaS" class="advertencia1">
+     <i class="fas fa-exclamation-circle"></i> <b><a href="https://mantis.mastermaq.com.br/my_view_page.php">Mantis >> Associe o código do cliente à demanda!</a></b>
+    </div>
+
+
+    <!-- Advertência para Analista de Sistema KeePass -->
+    <div id="advertencia2Analista_de_Sistema_KeePassIaaS" class="advertencia2">
+      <i class="fas fa-exclamation-circle"></i> Gentileza anexar o termo no chamado.
+    </div>
+
+    <div class="acoes" style="display:none;">
+      <button class="btn-copiar" onclick="copiarCampos('IaaS')"><i class="fa-solid fa-copy"></i> Copiar</button>
+      <button class="btn-limpar" onclick="limparCampos('IaaS')"><i class="fa-solid fa-eraser"></i> Limpar/Restaurar</button>
+      <button class="btn-Arquivos" onclick="abrirModalAnexos('IaaS')"><i class="fa-solid fa-paperclip"></i> Arquivos</button>
+      <button class="btn-corrigir" id="btnCorrigirIaaS" onclick="verificarErrosComFeedback('IaaS')">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Corrigir
+      </button>
+    </div>
+    <div class="toast">Copiado para a área de transferência!</div>
+  </div>
+
+  <!-- Botão para abrir o modal (inicialmente oculto) -->
+  <button class="btn-open-modal" id="btnOpenModal" title="Importar/Exportar/Excluir">
+    <i class="fas fa-file-excel"></i>
+  </button>
+
+ <!-- Modal de Importação/Exportação -->
+<div class="modal-import-export" id="modalImportExport">
+  <div class="modal-header">
+    <h3>Importar/Exportar/Excluir</h3>
+    <button class="modal-close" id="modalClose">&times;</button>
+  </div>
+  <div class="modal-body">
+    <input type="file" id="fileImport" accept=".xlsx,.xls" style="display: none;">
+  </div>
+  <div class="modal-footer">
+    <button class="modal-btn btn-import" id="btnImport">Importar xlsx</button>
+    <button class="modal-btn btn-export" id="btnExport">Exportar xlsx</button>
+  </div>
+  <button class="modal-btn btn-delete-all" id="btnDeleteAll">
+    <i class="fas fa-trash"></i> Excluir Geral</button>
+ </div>
+
+  <!-- Modal de Anexos -->
+  <div class="modal-overlay" id="modalAnexosOverlay"></div>
+  <div class="modal-anexos" id="modalAnexos">
+    <div class="modal-anexos-header">
+      <h3>Zipar Arquivos</h3>
+      <button class="modal-anexos-close" id="modalAnexosClose">&times;</button>
+    </div>
+    <div class="modal-anexos-body">
+      <div class="anexos-upload-area" id="anexosUploadArea">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Arraste e solte arquivos aqui ou clique para selecionar</p>
+        <input type="file" id="fileAnexos" multiple style="display: none;">
+      </div>
+      <div id="anexosPreview"></div>
+    </div>
+<textarea id="pasteCatcher" style="opacity:0; position:absolute; left:-9999px;"></textarea>
+    <div class="modal-anexos-footer">
+      <button class="btn-gerar-zip" id="btnGerarZip" disabled>
+        <i class="fas fa-file-archive"></i> Gerar ZIP
+      </button>
+    </div>
+  </div>
+  <!-- Janela Mensagens Automáticas -->
+  <div id="janelaMensagensAutomáticas" class="janela" style="display:none">
+    <div class="voltar" onclick="voltarParaSelecao()" title="Voltar para a janela anterior">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+    <h2>Mensagens Pré-Fixadas</h2>
+
+    <!-- Inputs estilizados com descrições -->
+    <div class="input-container">
+      <label for="inputTitulo" style="font-family: Arial; font-size: 14px; color: #131a88; margin-bottom: -1px;">Título da Mensagem</label>
+      <input type="text" id="inputTitulo" placeholder="Ex: LGPD" class="styled-input" style="font-family: Arial; height: 10px; resize: vertical;">
+      <label for="inputConteudo" style="font-family: Arial; font-size: 14px; color: #131a88; margin-bottom: -1px; margin-top: 2px;">Conteúdo da Mensagem</label>
+      <textarea id="inputConteudo" placeholder="Ex: Esse acesso remoto será realizado se forma segura e em conformidade com a lei geral de proteção de dados (LGPD)." class="styled-input" style="font-family: Arial; height: 50px; resize: vertical;"></textarea>
+
+      <button class="btn-adicionar" id="btnAdicionarMensagem">
+        <i class=></i> 💾 Salvar
+      </button>
+    </div>
+
+    <div class="controles-mensagens"></div>
+
+<div class="filtro-relevancia" style="
+  margin-top: -20px;
+  display: flex;
+  justify-content: flex-end;
+">
+  <div style="
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* ou flex-end para alinhar à direita */
+    position: relative;      /* permite mover livremente */
+    top: -8px;                /* ajuste vertical */
+    right: 0px;              /* ajuste horizontal */
+    width: auto;             /* ou defina ex: 180px */
+  ">
+    <select id="filtroTempo" style="
+      font-family: Arial;
+      font-size: 12px;
+      padding: 4px 8px;
+      height: 25px;          /* ajuste de altura */
+      width: 130px;          /* ajuste de largura */
+      border: 2px solid #8db4ff;
+      border-radius: 4px;
+      background-color: #fff;
+      resize: none;          /* remove redimensionamento manual */
+    ">
+      <option value="recentes">Mais recentes</option>
+      <option value="antigas">Mais antigas</option>
+    </select>
+  </div>
+</div>
+
+
+    <div class="lista-mensagens" id="listaMensagensSalvas">
+      <!-- Mensagens serão carregadas dinamicamente aqui -->
+    </div>
+
+    <div class="toast-msg" id="toastMensagens">Mensagem copiada com sucesso!</div>
+  </div>
+
+
+
+  <!-- Janela Termos -->
+  <div id="janelaTermos" class="janela" style="display:none">
+    <div class="voltar" onclick="voltarParaSelecao()" title="Voltar para a janela anterior">
+      <i class="fa-solid fa-arrow-left"></i>
+    </div>
+    <h2>Termos</h2>
+    
+   <!-- Toolbar -->
+<div class="toolbar-termos">
+  <button id="btnGerarDOC" title="Importar DOCX"><i class="fas fa-file-word"></i> Importar</button>
+  <button id="btnSalvarTermo" title="Salvar Termo"><i class="fas fa-save"></i> Salvar</button>
+  <button onclick="gerarPDF()" title="Gerar PDF">Gerar PDF</button>
+  <button onclick="Clicksign()" title="Ir para Clicksign" style="background-color: #131a88;">
+  <a href="https://app.clicksign.com/?session_expired=true" style="color: white; text-decoration: none;"><b>Clicksign</b></a>
+</button>
+  <button id="btnExcluirTermo" title="Excluir Termo" class="danger"><i class="fas fa-trash"></i> Excluir</button>
+</div>
+
+
+
+<!-- Lista de Termos -->
+<div class="lista-termos-container">
+  <select id="listaTermos" size="10" class="styled-input"></select>
+</div>
+
+<!-- Editor de Termos com Toolbar -->
+<div class="editor-termos-container">
+  <div class="editor-termos-toolbar" id="toolbarEditorTermo">
+  <!-- Botões de formatação -->
+  <button onclick="formatarTermo('bold')" title="Negrito"><i class="fas fa-bold"></i></button>
+  <button onclick="formatarTermo('italic')" title="Itálico"><i class="fas fa-italic"></i></button>
+  <button onclick="formatarTermo('underline')" title="Sublinhado"><i class="fas fa-underline"></i></button>
+  <span class="separator"></span>
+  <button onclick="formatarTermo('justifyLeft')" title="Alinhar à esquerda"><i class="fas fa-align-left"></i></button>
+  <button onclick="formatarTermo('justifyCenter')" title="Centralizar"><i class="fas fa-align-center"></i></button>
+  <button onclick="formatarTermo('justifyRight')" title="Alinhar à direita"><i class="fas fa-align-right"></i></button>
+  <span class="separator"></span>
+  <button onclick="formatarTermo('insertUnorderedList')" title="Lista não ordenada"><i class="fas fa-list-ul"></i></button>
+  <button onclick="formatarTermo('insertOrderedList')" title="Lista ordenada"><i class="fas fa-list-ol"></i></button>
+  <span class="separator"></span>
+  <button onclick="formatarTermo('undo')" title="Desfazer"><i class="fas fa-undo"></i></button>
+  <button onclick="formatarTermo('redo')" title="Refazer"><i class="fas fa-redo"></i></button>
+  <span class="separator" style="margin: 0 60px; background: transparent;"></span>
+  <select onchange="alterarFonteTermo(this.value)" title="Família da fonte">
+    <option value="">Fonte</option>
+    <option value="Arial">Arial</option>
+    <option value="Times New Roman">Times New Roman</option>
+    <option value="Courier New">Courier New</option>
+  </select>
+  <select onchange="alterarTamanhoFonteTermo(this.value)" title="Tamanho da fonte">
+    <option value="">Aa</option>
+              <option value="1">8px</option>
+              <option value="2">9px</option>
+              <option value="3">10px</option>
+              <option value="4">11px</option>
+              <option value="5">12px</option>
+              <option value="6">13px</option>
+              <option value="7">14px</option>   
+            </select>
+</div>
+  <div id="editorTermoContent" contenteditable="true" data-placeholder="Importe um termo para editar..."></div>
+</div>
+
+<div class="toast-msg" id="toastTermos">Operação realizada com sucesso!</div>
+
+
+  <!-- Modal de Termos -->
+  <div class="modal-termos" id="modalTermos">
+    <div class="modal-termos-content">
+      <div class="modal-termos-header">
+        <h3>Importar novo Termo</h3>
+        <button class="modal-termos-close" id="modalTermosClose">&times;</button>
+      </div>
+      <div class="modal-termos-body">
+        <input type="file" id="fileImportTermo" accept=".docx" style="display: none;">
+        <p>Somente arquivo no formato docx serão importado.</p>
+      </div>
+      <div class="modal-termos-footer">
+        <button class="modal-termos-btn btn-import-termo" id="btnImportTermoModal">
+          <i class="fas fa-file-import"></i>Importar
+        </button>
+         </div>
+    </div>
+  </div>
+
+<div id="customPrompt" style="display:none; position:fixed; top:30%; left:50%; transform:translate(-50%, -50%); background:#fff; padding:20px; border:1px solid #ccc; z-index:1000; max-width:300px; box-shadow:0 0 10px rgba(0,0,0,0.3);">
+  <p id="customPromptMessage" style="margin-bottom:10px;"></p>
+  <input type="text" id="customPromptInput" style="width:100%; padding:5px;" />
+  <div style="margin-top:10px; text-align:right;">
+    <button onclick="resolveCustomPrompt()">OK</button>
+    <button onclick="closeCustomPrompt()">Cancelar</button>
+  </div>
+</div>
+
+<div id="termoParaPDF" style="display:none;">
+  <h1 id="termoTitulo"></h1>
+  <div id="termoConteudo"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
